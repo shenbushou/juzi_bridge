@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-19T04:11:10.408Z",
+  "generated": "2026-12-19T05:19:07.499Z",
   "repo": "shenbushou/juzi_bridge",
   "branch": "main",
-  "latest": "1.3.19",
+  "latest": "1.3.20",
   "files": [
     {
       "name": "juzi-bridge-pay-1.3.3.vsix",
@@ -93,6 +93,12 @@
       "size": 288119,
       "sha": "f2b6bfee028dcc568584dc3b54684a2f582256a4",
       "download_url": "https://raw.githubusercontent.com/shenbushou/juzi_bridge/main/dist/juzi-bridge-pay-1.3.19.vsix"
+    },
+    {
+      "name": "juzi-bridge-pay-1.3.20.vsix",
+      "size": 292765,
+      "sha": "21c6871c31abcd098850214192d246e2067313f3",
+      "download_url": "https://raw.githubusercontent.com/shenbushou/juzi_bridge/main/dist/juzi-bridge-pay-1.3.20.vsix"
     }
   ]
 }
