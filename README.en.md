@@ -1,4 +1,6 @@
 # Juzi MCP Bridge for VS Code
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-shenbushou-juzi-bridge-79765c96/badge.svg)](https://www.tensorblock.co/mcp/servers/github-shenbushou-juzi-bridge-79765c96)
+
 
 [简体中文](README.md) · [Interactive demo](https://shenbushou.github.io/juzi_bridge/?lang=en) · [Download the VSIX](dist/) · [Report an issue](https://github.com/shenbushou/juzi_bridge/issues)
 

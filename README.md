@@ -1,4 +1,6 @@
 # Juzi MCP Bridge（桔子桥接）
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-shenbushou-juzi-bridge-79765c96/badge.svg)](https://www.tensorblock.co/mcp/servers/github-shenbushou-juzi-bridge-79765c96)
+
 
 [English](README.en.md) · [在线体验](https://shenbushou.github.io/juzi_bridge/) · [下载 VSIX](dist/) · [安装教程](详细教程.md) · [账户与充值](https://golook.cc.cd/) · [备用网站](https://juziai.ccwu.cc/)
 
