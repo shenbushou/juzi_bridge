@@ -1,0 +1,16 @@
+# Juzi MCP Bridge
+
+> Juzi is a paid VS Code extension that runs an MCP server for project search, diagnostics, patches and terminal commands over Streamable HTTP. A Juzi account and active access are required. Each user generates a private MCP address.
+
+## Getting started
+
+- [Project and pricing](https://github.com/shenbushou/juzi_bridge): Chinese documentation and access options.
+- [English setup guide](https://github.com/shenbushou/juzi_bridge/blob/main/README.en.md): Installation, connection options and privacy.
+- [Published builds](https://github.com/shenbushou/juzi_bridge/tree/main/dist): VSIX downloads, checksums and version manifest.
+- [Release notes](https://github.com/shenbushou/juzi_bridge/releases): Packaged releases and changes.
+
+## Free learning resources
+
+- [Interactive exercise](https://shenbushou.github.io/juzi_bridge/?lang=en): Run sample pagination tests in a browser without logging in.
+- [Test replay](https://shenbushou.github.io/juzi_bridge/watch-en.html): A 24-second replay from a local development build, with the diff and terminal output.
+- [中文演示](https://shenbushou.github.io/juzi_bridge/watch.html): 本地 MCP 调用与测试结果。

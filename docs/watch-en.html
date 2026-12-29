@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug a VS Code project over MCP · Juzi MCP Bridge</title>
+<meta name="description" content="A 24-second walkthrough of Juzi MCP Bridge, a VS Code extension for inspecting code, applying patches and running tests from an AI client.">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Debug a VS Code project over MCP">
+<meta property="og:description" content="A 24-second walkthrough of Juzi MCP Bridge, a VS Code extension for inspecting code, applying patches and running tests from an AI client.">
+<meta property="og:url" content="https://shenbushou.github.io/juzi_bridge/watch-en.html">
+<meta property="og:image" content="https://shenbushou.github.io/juzi_bridge/preview-en.png">
+<meta property="og:video" content="https://shenbushou.github.io/juzi_bridge/media/juzi-en.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shenbushou.github.io/juzi_bridge/watch-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shenbushou.github.io/juzi_bridge/watch.html">
+<link rel="alternate" hreflang="en" href="https://shenbushou.github.io/juzi_bridge/watch-en.html">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/shenbushou/juzi_bridge"><span class="fruit" aria-hidden="true"></span>Juzi MCP Bridge</a>
+  <nav><a href="watch.html">中文</a><a href="https://github.com/shenbushou/juzi_bridge">GitHub ↗</a></nav>
+</header>
+<main class="film">
+  <section class="intro">
+    <div class="overline">VS CODE　/　STREAMABLE HTTP　/　00:24</div>
+    <h1>Debug a VS Code project over MCP</h1>
+    <p>Ten rows. Four per page. Rows 4 and 8 disappeared. Why did the test for the last page pass?</p>
+  </section>
+  <video controls playsinline preload="none" poster="preview-en.png" aria-label="Debug a VS Code project over MCP" src="media/juzi-en.mp4"></video>
+  <p class="note">Silent captioned replay based on a scripted test of the local MCP development server.　<a href="media/juzi-en.mp4" download>Landscape MP4</a> · <a href="media/juzi-en-vertical.mp4" download>Portrait MP4</a></p>
+  <div class="files">
+    <a href="./?lang=en">Run the free exercise →</a>
+    <a href="example.zip" download>Example ZIP</a>
+    <a href="https://github.com/shenbushou/juzi_bridge/releases/tag/v1.4.1">Get the VSIX</a>
+  </div>
+  <section class="repeat">
+    <h2>Why the last page passed</h2>
+    <p>The client read the function and its tests with read_files, then ran node test.mjs using run_command. The first two pages each returned three rows. The last page had only two rows available, so both rows fit even with the bug.</p>
+    <pre><span>-  return rows.slice(start, start + size - 1)</span>
+<strong>+  return rows.slice(start, start + size)</strong></pre>
+    <p>The end index of slice is exclusive. The client applied a one-line patch with apply_patch and reran the unchanged tests. The pages returned four, four and two rows. All three tests passed.</p>
+    <details><summary>See the test output</summary>
+    <pre>$ node test.mjs
+<span>FAIL page 1 expected [ 1, 2, 3, 4 ] got [ 1, 2, 3 ]
+FAIL page 2 expected [ 5, 6, 7, 8 ] got [ 5, 6, 7 ]</span>
+PASS page 3 expected [ 9, 10 ] got [ 9, 10 ]
+
+$ node test.mjs
+<strong>PASS page 1 expected [ 1, 2, 3, 4 ] got [ 1, 2, 3, 4 ]
+PASS page 2 expected [ 5, 6, 7, 8 ] got [ 5, 6, 7, 8 ]
+PASS page 3 expected [ 9, 10 ] got [ 9, 10 ]</strong></pre></details>
+  </section>
+  <section class="repeat">
+    <h2>Use Juzi in your project</h2>
+    <p>Juzi MCP Bridge is a paid VS Code extension. Sign in and activate access before starting it. Connected clients can read editor diagnostics, apply patches and execute local commands. Only share the private endpoint with trusted clients.</p>
+    <div class="files"><a href="https://github.com/shenbushou/juzi_bridge/releases/download/v1.4.1/juzi-bridge-pay-1.4.1.vsix">Download 1.4.1 VSIX</a><a href="https://github.com/shenbushou/juzi_bridge/tree/main/dist">All builds</a><a href="https://github.com/shenbushou/juzi_bridge/blob/main/README.en.md">Setup guide</a></div>
+  </section>
+</main>
+<footer><span>Juzi MCP Bridge</span><a href="https://github.com/shenbushou/juzi_bridge/issues">Report an issue ↗</a></footer>
+</body>
+</html>

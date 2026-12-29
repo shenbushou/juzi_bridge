@@ -92,4 +92,16 @@ footer { padding:24px 0 38px; font-size:14px; border-top:1px solid var(--line) }
   .repeat {margin:42px 0}
   h2 {font-size:24px}
 }
-@media(max-width:360px) { .repo {display:none} }
+@media(max-width:435px) { .repo {display:none} nav {gap:10px} }
+@media(max-width:355px) { .brand {font-size:14px} nav {font-size:12px} }
+.film {max-width:900px}
+.film h1 {font-size:clamp(32px,5vw,52px);letter-spacing:-.035em}
+.film .intro {margin:36px 0 24px}
+.film video {width:100%;aspect-ratio:16/9;border-radius:16px;background:#142b26;display:block;box-shadow:0 0 0 1px var(--line)}
+.film .note {margin-bottom:24px}
+.film .files a:first-child {color:#fff;background:#ad410b;border-radius:9px;padding:12px 20px}
+.film .repeat {margin:44px 0}
+.film pre {white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;background:#142b26;border-radius:14px;color:#f9f8ec;font-size:clamp(13px,2vw,17px)}
+.film pre span {color:#ffac8e}
+.film pre strong {color:#95efbe}
+.film li {margin:7px 0}

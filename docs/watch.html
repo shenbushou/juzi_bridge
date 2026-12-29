@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页 AI 如何在 VS Code 里修复分页错误 · Juzi MCP Bridge</title>
+<meta name="description" content="24 秒看完桔子桥接的本地测试回放。一个分页错误，一行补丁，三项原始测试。">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="网页 AI 如何在 VS Code 里修复分页错误">
+<meta property="og:description" content="24 秒看完桔子桥接的本地测试回放。一个分页错误，一行补丁，三项原始测试。">
+<meta property="og:url" content="https://shenbushou.github.io/juzi_bridge/watch.html">
+<meta property="og:image" content="https://shenbushou.github.io/juzi_bridge/preview-zh.png">
+<meta property="og:video" content="https://shenbushou.github.io/juzi_bridge/media/juzi-zh.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shenbushou.github.io/juzi_bridge/watch.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shenbushou.github.io/juzi_bridge/watch.html">
+<link rel="alternate" hreflang="en" href="https://shenbushou.github.io/juzi_bridge/watch-en.html">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/shenbushou/juzi_bridge"><span class="fruit" aria-hidden="true"></span>Juzi MCP Bridge</a>
+  <nav><a href="watch-en.html">English</a><a href="https://github.com/shenbushou/juzi_bridge">GitHub ↗</a></nav>
+</header>
+<main class="film">
+  <section class="intro">
+    <div class="overline">VS CODE　/　STREAMABLE HTTP　/　00:24</div>
+    <h1>网页 AI 如何在 VS Code 里修复分页错误</h1>
+    <p>一共 10 条记录，每页 4 条。为什么第 4、8 条消失了，末页的测试却通过了？</p>
+  </section>
+  <video controls playsinline preload="none" poster="preview-zh.png" aria-label="网页 AI 如何在 VS Code 里修复分页错误" src="media/juzi-zh.mp4"></video>
+  <p class="note">无声字幕短片。画面根据开发版 MCP 服务在本机的脚本测试结果制作。　<a href="media/juzi-zh.mp4" download>横屏下载</a> · <a href="media/juzi-zh-vertical.mp4" download>竖屏下载</a></p>
+  <div class="files">
+    <a href="./">免费动手试一次 →</a>
+    <a href="example.zip" download>示例文件 ZIP</a>
+    <a href="https://github.com/shenbushou/juzi_bridge/releases/tag/v1.4.1">下载 VS Code 插件</a>
+  </div>
+  <section class="repeat">
+    <h2>为什么只看最后一页会漏掉问题</h2>
+    <p>用 read_files 读取函数和测试，再通过 run_command 执行 node test.mjs。前两页实际只返回了 3 条。最后一页只有 9 和 10 两条记录，即使函数最多返回 3 条，也容得下它们。</p>
+    <pre><span>-  return rows.slice(start, start + size - 1)</span>
+<strong>+  return rows.slice(start, start + size)</strong></pre>
+    <p>slice 的结束位置不计入结果。用 apply_patch 删除多余的减一，再跑原测试。三页分别返回 4、4、2 条记录，三项全部通过。测试文件没有改动。</p>
+    <details><summary>查看本次测试记录</summary>
+    <pre>$ node test.mjs
+<span>FAIL page 1 expected [ 1, 2, 3, 4 ] got [ 1, 2, 3 ]
+FAIL page 2 expected [ 5, 6, 7, 8 ] got [ 5, 6, 7 ]</span>
+PASS page 3 expected [ 9, 10 ] got [ 9, 10 ]
+
+$ node test.mjs
+<strong>PASS page 1 expected [ 1, 2, 3, 4 ] got [ 1, 2, 3, 4 ]
+PASS page 2 expected [ 5, 6, 7, 8 ] got [ 5, 6, 7, 8 ]
+PASS page 3 expected [ 9, 10 ] got [ 9, 10 ]</strong></pre></details>
+  </section>
+  <section class="repeat">
+    <h2>在自己的项目里使用</h2>
+    <p>桔子桥接是付费 VS Code 插件，需登录并开通授权。连接后，兼容的 AI 客户端可以查询编辑器诊断、应用补丁并执行本机命令。完整地址包含访问密钥，只交给可信客户端。</p>
+    <div class="files"><a href="https://github.com/shenbushou/juzi_bridge/releases/download/v1.4.1/juzi-bridge-pay-1.4.1.vsix">下载 1.4.1 VSIX</a><a href="https://github.com/shenbushou/juzi_bridge/tree/main/dist">全部版本</a><a href="https://github.com/shenbushou/juzi_bridge/blob/main/详细教程.md">连接教程</a></div>
+  </section>
+</main>
+<footer><span>Juzi MCP Bridge</span><a href="https://github.com/shenbushou/juzi_bridge/issues">反馈问题 ↗</a></footer>
+</body>
+</html>

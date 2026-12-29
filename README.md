@@ -1,6 +1,6 @@
 # Juzi MCP Bridge（桔子桥接）
 
-[English](README.en.md) · [在线体验](https://shenbushou.github.io/juzi_bridge/) · [下载 VSIX](dist/) · [安装教程](详细教程.md) · [账户与充值](https://golook.cc.cd/) · [备用网站](https://juziai.ccwu.cc/)
+[English](README.en.md) · [24 秒演示](https://shenbushou.github.io/juzi_bridge/watch.html) · [在线体验](https://shenbushou.github.io/juzi_bridge/) · [下载 VSIX](dist/) · [安装教程](详细教程.md) · [账户与充值](https://golook.cc.cd/) · [备用网站](https://juziai.ccwu.cc/)
 
 **在网页里提需求，在 VS Code 里看改动和测试结果。**　交流 QQ 群 **763887848**
 
@@ -12,7 +12,7 @@
 
 [![分页练习截图。先运行测试，再修正 slice 的结束位置。点击打开交互教程](docs/preview-zh.png)](https://shenbushou.github.io/juzi_bridge/)
 
-想让自己的 AI 试试？把[两个练习文件](docs/example/)放进同一个空文件夹，用 VS Code 打开，连接 AI 后发出这条任务。
+想让自己的 AI 试试？[下载两份练习文件（ZIP）](https://shenbushou.github.io/juzi_bridge/example.zip)，解压到空文件夹，在安装了 Node.js 的电脑上用 VS Code 打开，连接 AI 后发出这条任务。
 
 > 运行 `node test.mjs`，解释为什么有两页少了记录。只改 `paginate.mjs`，保留原测试，重新运行并给我看代码差异和测试结果。
 
@@ -51,6 +51,8 @@
 **常用操作集中在插件内。** 桥接、账户、授权、订单、Arena 自动登录与连接提示词放在同一界面，减少分散配置。
 
 ## 快速开始
+
+[直接下载 1.4.1 安装包](https://github.com/shenbushou/juzi_bridge/releases/download/v1.4.1/juzi-bridge-pay-1.4.1.vsix) · [发行说明和校验文件](https://github.com/shenbushou/juzi_bridge/releases/tag/v1.4.1) · [所有版本](dist/)
 
 1. 从 [dist 目录](dist/) 下载版本号最高的 `juzi-bridge-pay-*.vsix`，在 VS Code 扩展面板的菜单中选择「从 VSIX 安装」。
 2. 用 VS Code 打开需要操作的项目文件夹，打开「Juzi Bridge Pay」的 Bridge 页面。

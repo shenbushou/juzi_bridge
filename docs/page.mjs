@@ -10,6 +10,7 @@ if (en) {
   for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en
   Object.assign(el('lang'), { href: '?lang=zh', lang: 'zh-CN', textContent: '中文' })
   el('guide').href = 'https://github.com/shenbushou/juzi_bridge/blob/main/README.en.md'
+  el('film').href = 'watch-en.html'
 }
 
 function fixed(rows, page, size) {
