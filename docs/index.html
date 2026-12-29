@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 8 条去哪了？用 VS Code 和 MCP 排查分页错误 · 桔子桥接</title>
+  <meta name="description" content="免费交互教程。运行分页测试，检查 JavaScript 的 slice 边界，应用一行补丁，再验证结果。了解网页 AI 如何通过 Juzi MCP Bridge 在 VS Code 中读代码、改文件和跑测试。">
+  <meta name="theme-color" content="#faf9f4">
+  <meta property="og:title" content="第 8 条去哪了？用一个分页 Bug 学会 MCP 工作流">
+  <meta property="og:description" content="只改一行，就能让缺失的两条记录回来。无需登录，在浏览器里跑一次真实的 JavaScript 测试。">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="page.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/shenbushou/juzi_bridge"><span class="fruit" aria-hidden="true"></span>Juzi MCP Bridge</a>
+    <nav><a id="lang" href="?lang=en" lang="en">English</a><a class="repo" href="https://github.com/shenbushou/juzi_bridge">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="overline" data-en="MCP IN PRACTICE  /  VS CODE">MCP 动手课　/　VS CODE</div>
+      <h1 data-en="Where did row 8 go?">第 8 条去哪了？</h1>
+      <p data-en="Ten rows, four per page. The second page ends at 7. Find the bug, patch one line and rerun the tests.">共 10 条记录，每页 4 条。第二页却只显示到第 7 条。找出原因，改一行代码，再跑一次测试。</p>
+    </div>
+    <noscript>请启用 JavaScript 运行练习。Enable JavaScript to run the exercise.</noscript>
+    <section class="lab" aria-label="MCP">
+      <div class="workspace">
+        <div class="topline"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>example / paginate.mjs</div>
+        <pre class="code"><code><b>export function</b> <em>paginate</em>(rows, page, size) {
+  <b>const</b> start = (page - 1) * size
+<span id="before">  <b>return</b> rows.slice(start, start + size <strong>- 1</strong>)</span><span id="after" hidden>  <b>return</b> rows.slice(start, start + size)</span>
+}</code></pre>
+        <div class="console"><div class="command"><span>$</span> node test.mjs</div><div id="output" aria-live="polite"></div></div>
+      </div>
+      <div class="preview">
+        <div class="preview-title"><span data-en="Page preview">分页预览</span><div id="tabs"><button>1</button><button>2</button><button>3</button></div></div>
+        <div id="rows" aria-live="polite"></div>
+        <div id="caption"></div>
+        <div class="step"><span id="count"></span><code id="tool"></code></div>
+        <p id="hint"></p>
+        <div class="actions"><button type="button" id="next" disabled></button><button type="button" id="reset" data-en="Reset">重置</button></div>
+      </div>
+    </section>
+    <p class="note" data-en="Your browser runs the tests on sample data. The labels show which MCP tools an assistant would use. This exercise requires no login and never connects to an AI or your workspace.">测试直接在浏览器里运行，步骤标注对应的 MCP 工具。这个练习只使用示例数据，无需登录，也不会连接 AI 或访问你的工作区。</p>
+    <section class="repeat">
+      <h2 data-en="Try the same task in VS Code">在 VS Code 里复现</h2>
+      <p data-en="Save both files in an empty folder. With Node.js installed, run the command below. Two failures are intentional. You can fix them by hand or use a coding assistant.">把两个文件保存到同一个空文件夹，安装 Node.js 后在该目录运行下面的命令。第一次应有两项失败。你可以自己修，也可以交给编程助手。</p>
+      <div class="files"><a download href="example/paginate.mjs">↓ paginate.mjs</a><a download href="example/test.mjs">↓ test.mjs</a><code>node test.mjs</code></div>
+      <blockquote data-en="Run node test.mjs, explain why two pages are short, and change only paginate.mjs. Keep the tests intact. Rerun them and show the diff and the results.">运行 node test.mjs，解释为什么有两页少了记录。只修改 paginate.mjs，保留原测试，重新运行并给我看代码差异和测试结果。</blockquote>
+      <p data-en="Juzi MCP Bridge is a paid VS Code extension. It lets compatible AI clients use workspace files, diagnostics and your terminal over Streamable HTTP. Keep the complete MCP URL private. The exercise above is free and works on its own.">桔子桥接是一款付费 VS Code 扩展。它通过 MCP Streamable HTTP 让兼容的 AI 客户端读取工作区、查看诊断和执行命令。完整的 MCP 地址包含访问密钥，请妥善保管。上面的练习可以独立免费使用。</p>
+      <a id="guide" href="https://github.com/shenbushou/juzi_bridge/blob/main/详细教程.md" data-en="Read the VS Code setup guide →">查看桔子桥接安装与连接教程 →</a>
+    </section>
+  </main>
+  <footer><span>Juzi MCP Bridge</span><a href="https://github.com/shenbushou/juzi_bridge/tree/main/docs" data-en="View example source ↗">查看示例源码 ↗</a></footer>
+</body>
+</html>
