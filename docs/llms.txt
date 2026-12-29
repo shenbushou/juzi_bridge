@@ -14,3 +14,4 @@
 - [Interactive exercise](https://shenbushou.github.io/juzi_bridge/?lang=en): Run sample pagination tests in a browser without logging in.
 - [Test replay](https://shenbushou.github.io/juzi_bridge/watch-en.html): A 24-second replay from a local development build, with the diff and terminal output.
 - [中文演示](https://shenbushou.github.io/juzi_bridge/watch.html): 本地 MCP 调用与测试结果。
+- [代码验收实验](https://shenbushou.github.io/juzi_bridge/audit.html) 用 168 组输入对比分页补丁，附可下载的 Node.js 测试。

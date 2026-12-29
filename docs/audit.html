@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两份补丁都通过了 3 项测试，为什么一份还会错 118 次？ · 桔子桥接</title>
+<meta name="description" content="试着把每页 4 条改成 3 条。用 168 组输入检查分页代码，复现一次 MCP 工具调用和回归测试。附三个可以独立运行的 Node.js 文件。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="两份补丁都通过了 3 项测试，为什么一份还会错 118 次？">
+<meta property="og:description" content="把每页 4 条改成 3 条，看看第 4 条记录去了哪里。免登录，直接在浏览器里验证 168 组输入。">
+<meta property="og:image" content="https://shenbushou.github.io/juzi_bridge/audit-preview.png">
+<meta property="og:url" content="https://shenbushou.github.io/juzi_bridge/audit.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shenbushou.github.io/juzi_bridge/audit.html">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="audit.css">
+<script type="module" src="audit.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span class="fruit" aria-hidden="true"></span>Juzi MCP Bridge</a>
+  <nav><a href="watch.html">看回放</a><a href="https://github.com/shenbushou/juzi_bridge">GitHub ↗</a></nav>
+</header>
+<main class="film">
+  <section class="intro">
+    <div class="overline">桔子桥接　/　代码验收实验　02</div>
+    <h1>两份补丁都通过了 3 项测试，<br>为什么一份还会错 118 次？</h1>
+    <p>一个列表有 10 条记录，每页 4 条。修复前，第 4 和第 8 条总会消失。我们试了两种改法，都能把它们找回来。现在把每页改成 3 条，看看第 4 条出现在哪一页。</p>
+  </section>
+  <div class="versions" role="group" aria-label="切换 slice 的结束位置">
+    <button aria-pressed="false" aria-label="原函数，结束位置为 start 加 size 减一">start + size - 1</button>
+    <button aria-pressed="true" aria-label="补丁 A，结束位置为 start 加四">start + 4</button>
+    <button aria-pressed="false" aria-label="补丁 B，结束位置为 start 加 size">start + size</button>
+  </div>
+  <section class="results" aria-label="对比两组测试">
+    <div class="chart">
+      <div class="scores" aria-live="polite"><div>原测试通过<b id="basic">—</b></div><div>扩展检查通过<b id="broad">—</b></div></div>
+      <div id="matrix" aria-hidden="true"></div>
+      <div class="axis"><span>0 条</span><span>记录总数 →</span><span>20 条</span></div>
+      <p class="note">每行对应一种页长。绿色通过，橙色斜纹表示至少一页出错。可以点格子或拖动滑块查看结果。</p>
+    </div>
+    <div class="details">
+      <div class="controls">
+        <label for="total">记录总数<output for="total" id="totalOut">10</output></label>
+        <input type="range" id="total" min="0" max="20" value="10">
+        <label for="size">每页条数<output for="size" id="sizeOut">3</output></label>
+        <input type="range" id="size" min="1" max="8" value="3">
+      </div>
+      <div aria-live="polite"><div id="verdict"></div><pre id="example"></pre></div>
+    </div>
+  </section>
+  <noscript>图表需要 JavaScript。下方有完整结果和本地复现方法。</noscript>
+  <p class="note">上方三个按钮分别对应原函数、补丁 A、补丁 B。测试只在浏览器里处理示例数字，无需登录或授权。</p>
+  <article class="repeat">
+    <h2>第 4 条出现了两次</h2>
+    <p>原函数把 <code>slice</code> 的结束位置多减了 1。每页本该取 4 条，结果最多取 3 条。末页只剩 9 和 10，所以那一页的测试一直能过。</p>
+    <pre>const start = (page - 1) * size
+<span>原函数   rows.slice(start, start + size - 1)</span>
+补丁 A   rows.slice(start, start + 4)
+<strong>补丁 B   rows.slice(start, start + size)</strong></pre>
+    <p>原来的三个测试只换了页码，每页始终是 4 条。补丁 A 恰好命中这组数据。把页长改成 3，第一页会返回 [1, 2, 3, 4]，第二页从第 4 条开始，返回 [4, 5, 6, 7]。第 4 条重复了。把页长改成 5，第 5 条又会漏掉。</p>
+    <h2>用另一种算法核对每页内容</h2>
+    <p>先不管切片的起止位置。给每条记录按下标分组，下标从 0 开始，页码从 1 开始。这样就能独立算出某一页应该包含哪些记录。</p>
+    <pre>const want = rows.filter((_, i) =&gt;
+  Math.floor(i / size) + 1 === page
+)</pre>
+    <p>把记录总数从 0 试到 20，页长从 1 试到 8，共有 21 × 8 = 168 组。每组逐页比较条数、顺序和内容，还检查末页之后的第一张空页。只要其中一页不符，整组就失败。</p>
+    <p>原函数通过 36 组，补丁 A 通过 50 组，补丁 B 通过 168 组。这些结果只覆盖图里的输入。负页码、页长为零和输入格式错误都需要另订规则。</p>
+    <h2>在本机重做实验</h2>
+    <p>把这三个文件解压到空目录，在装有 Node.js 的电脑上依次运行下面两行命令。无需安装依赖。先记录原始结果，再只改 paginate.mjs 的结束位置，每次改完都运行相同的两条命令。</p>
+    <div class="files"><a href="audit.zip" download>下载三个文件（ZIP）</a><a href="https://github.com/shenbushou/juzi_bridge/blob/main/docs/example/verify.mjs">查看扩展检查源码 ↗</a></div>
+    <pre>node test.mjs
+node verify.mjs</pre>
+    <p>如果让编程助手来做，可以把验收条件写成下面这样。</p>
+    <blockquote>先读三个文件，保留两份测试不变。分别运行 node test.mjs 和 node verify.mjs，记录退出码和一个失败样例。只改 paginate.mjs，重新运行两条命令。给我看补丁、修改前后的通过数，以及为什么换一个页长也能成立。</blockquote>
+    <p>这次用桔子桥接的本地开发版 MCP 服务复测。我们手动设计了两份候选补丁，通过 read_files 读取文件，用 apply_patch 依次切换实现，再用 run_command 执行测试，并核对两份测试文件始终未变。下面是补丁 A 的实际输出节选。</p>
+    <pre>$ node verify.mjs
+PASS 50 / 168
+<span>FAIL { count: 2, size: 1, page: 1, want: [ 1 ], got: [ 1, 2 ] }</span></pre>
+    <p>这就是最小反例。只要两条记录、每页一条，就能发现问题。下次验收分页修复时，把这个反例保留为回归测试，比再多测一页相同页长更有用。</p>
+    <p>桔子桥接是付费 VS Code 插件，需登录开通。本文的示例和测试可以独立免费运行。</p>
+    <div class="files"><a href="./">从原始分页错误开始</a><a href="watch.html">看 24 秒 MCP 回放</a><a href="https://github.com/shenbushou/juzi_bridge">查看插件和安装说明 ↗</a></div>
+  </article>
+</main>
+<footer><span>Juzi MCP Bridge</span><a href="https://github.com/shenbushou/juzi_bridge/issues">反馈问题 ↗</a></footer>
+</body>
+</html>

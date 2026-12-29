@@ -1,0 +1,35 @@
+.versions,.scores,.controls {display:flex;flex-wrap:wrap;gap:12px}
+.versions {margin:24px 0 15px}
+.versions button {padding:10px 17px;border:1px solid #c7cfc8;background:white;font:600 15px/1.6 Consolas,monospace}
+.versions button[aria-pressed=true] {color:white;background:#1d3832;border-color:#1d3832}
+.results {background:white;border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:1.3fr 1fr;overflow:hidden}
+.chart,.details {padding:25px;min-width:0}
+.scores {justify-content:space-between;padding:0 0 18px 19px;line-height:1.4;font-size:14px}
+.scores b {display:block;font-size:clamp(20px,4vw,32px);font-variant-numeric:tabular-nums}
+#matrix {display:grid;grid-template-columns:15px repeat(21,1fr);align-items:center;gap:4px;font:12px/1 sans-serif}
+#matrix i {border-radius:3px;aspect-ratio:1;cursor:pointer}
+#matrix .success {background:#318568}
+#matrix .failure {background:repeating-linear-gradient(135deg,#fbad77 0 3px,#ffd1a9 3px 5px)}
+#matrix .selected {outline:2px solid #14211f;outline-offset:1px}
+.axis {display:flex;justify-content:space-between;margin:6px 0 0 19px;font-size:12px}
+.chart .note {margin:8px 0 0 19px}
+.details {background:#142b26;color:#f2f6ed;display:flex;flex-direction:column;justify-content:center}
+.controls {flex-direction:column;margin:0 0 19px}
+.controls label {display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.controls output {font:700 18px Consolas,monospace}
+.controls input {width:100%;margin:0;accent-color:#ff9552;cursor:pointer}
+#verdict {font-weight:700;font-size:19px;border-top:1px solid #3a524c;padding-top:14px}
+#example {padding:8px 0 0;font-size:14px}
+@media(max-width:790px) {
+ .film h1 {font-size:clamp(21px,6.65vw,39px);letter-spacing:-.045em;line-height:1.32}
+ .film .intro {margin:21px 0 14px}
+ .versions {margin:12px 0}
+ .versions {gap:6px}.versions button {padding:8px;font-size:13px}
+ .results {grid-template-columns:1fr}.chart,.details {padding:17px}
+ #matrix {gap:3px} #matrix i {border-radius:2px}
+ .controls {gap:6px;margin-bottom:12px}
+}
+@media(max-width:420px) {
+ .versions button {padding:7px;font-size:11px}
+ #matrix {gap:2px} .scores {padding-bottom:13px}
+}
