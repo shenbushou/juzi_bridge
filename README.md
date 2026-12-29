@@ -4,7 +4,11 @@
 
 **在网页里提需求，在 VS Code 里看改动和测试结果。**　交流 QQ 群 **763887848**
 
+[功能与使用示例](https://shenbushou.github.io/juzi_bridge/features.html) · [下载示例 Skill 和测试项目](https://shenbushou.github.io/juzi_bridge/juzi-regression.zip) · [阅读 SKILL.md](skills/juzi-regression/SKILL.md)
+
 桔子桥接是一款付费 VS Code 扩展。它在编辑器中启动 MCP 服务器，让兼容的 AI 客户端直接搜索你的项目、查看诊断、修改文件并运行测试。你可以在 VS Code 里跟踪每一步，省去在聊天窗口和终端之间反复粘贴代码与报错的操作。
+
+比如，你可以从网页里说“按项目约定修复漏掉记录的问题，只改分页函数”。连接后，AI 可通过 MCP 读写当前工作区文件，加载 `SKILL.md` 里的验收步骤并在本机执行。另配 Hindsight 后，可以把这次发现的反例存进长期记忆，在下次对话中查回。需要自动操作 Arena 时，单独安装配套 Chrome 扩展即可新建对话、切换 Agent 模式并发送预设提示词。
 
 ## [试一试，找回消失的第 8 条记录 →](https://shenbushou.github.io/juzi_bridge/)
 

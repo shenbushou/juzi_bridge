@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桔子桥接 Juzi MCP Bridge · 网页 AI 读写本地文件，复用 Skills 和长期记忆</title>
+<meta name="description" content="让支持 MCP 的网页 AI 读写本地 VS Code 工作区文件、改代码和跑测试。用 SKILL.md 复用项目流程，接入 Hindsight 长期记忆，还可用独立 Chrome 扩展自动操作 Arena 对话。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juzi MCP Bridge">
+<meta property="og:title" content="桔子桥接 Juzi MCP Bridge · 网页 AI 读写本地文件，复用 Skills 和长期记忆">
+<meta property="og:description" content="让支持 MCP 的网页 AI 读写本地 VS Code 工作区文件、改代码和跑测试。用 SKILL.md 复用项目流程，接入 Hindsight 长期记忆，还可用独立 Chrome 扩展自动操作 Arena 对话。">
+<meta property="og:url" content="https://shenbushou.github.io/juzi_bridge/features.html">
+<meta property="og:image" content="https://shenbushou.github.io/juzi_bridge/features.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shenbushou.github.io/juzi_bridge/features.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shenbushou.github.io/juzi_bridge/features.html">
+<link rel="alternate" hreflang="en" href="https://shenbushou.github.io/juzi_bridge/features-en.html">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="product.css">
+<script defer src="product.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="https://github.com/shenbushou/juzi_bridge"><span class="fruit" aria-hidden="true"></span>Juzi MCP Bridge</a>
+<nav><a href="features-en.html">English</a><a href="https://github.com/shenbushou/juzi_bridge">GitHub ↗</a></nav>
+</header>
+<main class="product">
+<div class="showcase">
+ <section class="pitch">
+  <div class="overline">VS CODE　/　MCP　/　SKILLS</div>
+  <h1>在网页里说需求<span>在本地看改动</span></h1>
+  <p>桔子桥接让支持 MCP 的网页 AI 在本地项目里查文件、改代码、跑测试。用 Skills 复用开发流程，接入长期记忆延续项目决定，还能用配套扩展自动操作 Arena 网页。</p>
+  <div class="files"><a class="cta" href="#try">试用示例 Skill ↓</a><a href="watch.html">看 24 秒实测回放 →</a></div>
+  <p class="note">示例免费。插件需登录付费，当前包月特惠 2 桔子 / 30 天。</p>
+ </section>
+ <div class="room">
+  <div class="topline"><b>Juzi MCP Bridge</b><span>本地运行摘录</span></div>
+  <section>
+   <p class="ask">“第 8 条记录消失了。按项目的 Skill 修复，只改分页函数，再换不同页长验证。”</p>
+   <div class="step-line"><code>skill_juzi-regression</code></div>
+   <div class="step-line"><code>read_files</code> paginate.mjs</div>
+   <div class="step-line"><code>run_command</code> node verify.mjs</div>
+   <pre><span class="fail">− rows.slice(start, start + size - 1)</span>
+<span class="pass">+ rows.slice(start, start + size)</span></pre>
+   <div class="step-line"><code>run_command</code> node verify.mjs</div>
+   <div class="result"><span>不同记录数和页长</span><b>36 / 168 → 168 / 168</b></div>
+  </section>
+ </div>
+</div>
+<article class="story">
+ <div class="overline">01　/　功能</div>
+ <h2>一次修复，下一次也能复用</h2>
+ <div class="actions-list"><section><h3><b>01</b>让网页 AI 读写本地文件</h3><p>让 AI 找出一个函数在哪些地方被调用，读取相关文件和编辑器诊断，再对指定文件打补丁。你可以在 VS Code 里审查差异，跟踪终端的测试输出。</p></section>
+<section><h3><b>02</b>把项目约定写成 Skill</h3><p>把“先复现、保留原测试、换一组输入再验收”写进 SKILL.md。插件会把它作为 MCP 工具提供给 AI，供后续任务调用。也能用 JSON 定义自己的命令工具。</p></section>
+<section><h3><b>03</b>下次对话接着上次的决定</h3><p>配置本地或云端 Hindsight 后，让 AI 用 memory_retain 保存“分页要额外测每页一条”，下次通过 memory_recall 查回。长期记忆默认关闭，需另配服务，实际读写由工具调用触发。</p></section>
+<section><h3><b>04</b>自动操作 Arena 网页</h3><p>单独安装配套 Chrome 扩展后，可以自动新建 Arena 对话、切换 Agent 模式并发送预设提示词。插件另有 ShardBrowser 联动。普通 MCP 文件操作无需这些组件。</p></section></div>
+</article>
+<section class="story try" id="try">
+ <div class="overline">02　/　SKILL.MD</div>
+ <h2>用一份 Skill 验收 AI 的修改</h2>
+ <p>只测每页 4 条，会漏掉一个写死页长的错误。下载这个例子，让 AI 用不同页长复测。上方数字来自开发版 MCP 本地运行，提示词是任务示例。</p>
+ <div class="files"><a class="cta" download href="juzi-regression.zip">下载 Skill 和示例文件</a><a href="https://github.com/shenbushou/juzi_bridge/blob/main/skills/juzi-regression/SKILL.md">先读 SKILL.md</a><a href="audit.html">免安装在线实验 →</a></div>
+ <ol>
+ <li>解压后用 VS Code 打开 example 文件夹。在装有 Node.js 的电脑上，可以独立运行 node test.mjs 和 node verify.mjs。初始失败是有意保留的。</li>
+ <li>使用桔子桥接时，在「技能与命令工具」里导入解压后的 juzi-regression 文件夹。连接可信的 MCP 客户端，再发送下面的任务。</li>
+ </ol>
+ <blockquote><span id="task">调用 skill_juzi-regression，先运行 node test.mjs 和 node verify.mjs。只修改 paginate.mjs，保留原测试，复测后给我看差异和一个原测试漏掉的反例。</span><button data-copy disabled>复制任务</button></blockquote>
+ <p class="helper">如果已配置长期记忆，再让 AI 记住这个反例。新开对话后问它“上次哪种输入能发现写死的页长？”并检查是否调用了记忆工具。</p>
+</section>
+<section class="story">
+ <div class="overline">03　/　开始使用</div>
+ <h2>把自己的项目接进来</h2>
+ <p>从 VSIX 安装扩展，登录桔子账户并开通授权。在可信工作区启动桥接，把专属地址填入兼容 MCP Streamable HTTP 的客户端。普通网页聊天需具备工具接入能力。</p>
+ <div class="files"><a class="cta" href="https://github.com/shenbushou/juzi_bridge/releases/tag/v1.4.1">下载 VSIX 1.4.1</a><a href="https://github.com/shenbushou/juzi_bridge/blob/main/详细教程.md">安装与连接教程 ↗</a><a href="https://github.com/shenbushou/juzi_bridge/tree/main/dist">浏览器扩展与其他版本 ↗</a></div>
+</section>
+<details><summary>谁可以访问文件和终端？</summary><p>完整的 MCP 地址含访问密钥，只交给可信客户端。文件工具受工作区限制，终端和自定义命令以系统用户权限运行。工具结果可发给连接的 AI。请先用示例项目体验，避免把密钥写进记忆。</p></details>
+<details><summary>开通后包含什么？</summary><p>包月提供 30 天 Bridge 使用权，到期不自动扣款。模型服务、邮箱、第三方记忆服务另计。实际价格与活动以插件显示为准。</p></details>
+</main>
+<footer><span>Juzi MCP Bridge</span><a href="https://github.com/shenbushou/juzi_bridge/issues">反馈问题 ↗</a></footer>
+</body>
+</html>

@@ -6,6 +6,10 @@
 
 Juzi is a **paid VS Code extension** with a Chinese interface. The repository distributes packaged builds and documentation. The interactive example and its two JavaScript files are free to use without a Juzi account.
 
+[Explore the features](https://shenbushou.github.io/juzi_bridge/features-en.html) · [Download the sample skill and test project](https://shenbushou.github.io/juzi_bridge/juzi-regression.zip) · [Read SKILL.md](skills/juzi-regression/SKILL.md)
+
+Ask a web AI client to load a project skill before editing local files. For example, a regression skill can require the assistant to test a second page size. With a separate Hindsight service, the assistant can save that finding for a later chat. An optional Chrome companion can start an Arena conversation, select Agent mode and send a preset prompt.
+
 ## [Try the interactive exercise →](https://shenbushou.github.io/juzi_bridge/?lang=en)
 
 A list has ten rows and shows four per page. Page two stops at row seven. How do you check that a fix restores row eight without breaking the last page?

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juzi MCP Bridge · Workspace tools, skills and memory for web AI in VS Code</title>
+<meta name="description" content="Let a web AI client use MCP to edit local VS Code files and run tests. Reuse SKILL.md workflows, recall project decisions with Hindsight and automate selected Arena chat steps with a separate Chrome extension.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juzi MCP Bridge">
+<meta property="og:title" content="Juzi MCP Bridge · Workspace tools, skills and memory for web AI in VS Code">
+<meta property="og:description" content="Let a web AI client use MCP to edit local VS Code files and run tests. Reuse SKILL.md workflows, recall project decisions with Hindsight and automate selected Arena chat steps with a separate Chrome extension.">
+<meta property="og:url" content="https://shenbushou.github.io/juzi_bridge/features-en.html">
+<meta property="og:image" content="https://shenbushou.github.io/juzi_bridge/features-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shenbushou.github.io/juzi_bridge/features-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shenbushou.github.io/juzi_bridge/features.html">
+<link rel="alternate" hreflang="en" href="https://shenbushou.github.io/juzi_bridge/features-en.html">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="product.css">
+<script defer src="product.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="https://github.com/shenbushou/juzi_bridge"><span class="fruit" aria-hidden="true"></span>Juzi MCP Bridge</a>
+<nav><a href="features.html">中文</a><a href="https://github.com/shenbushou/juzi_bridge">GitHub ↗</a></nav>
+</header>
+<main class="product">
+<div class="showcase">
+ <section class="pitch">
+  <div class="overline">VS CODE　/　MCP　/　SKILLS</div>
+  <h1>Ask in a web chat.<span>Review in VS Code.</span></h1>
+  <p>Let a compatible web AI client read and edit local files and run tests over MCP. Reuse skills, recall project decisions with Hindsight and automate Arena chat steps with an optional Chrome add-on.</p>
+  <div class="files"><a class="cta" href="#try">Try the sample skill ↓</a><a href="watch-en.html">Watch the 24s replay →</a></div>
+  <p class="note">Free examples. Paid VSIX with a Chinese UI. 30 days for 2 Juzi credits during the promotion.</p>
+ </section>
+ <div class="room">
+  <div class="topline"><b>Juzi MCP Bridge</b><span>Local test excerpt</span></div>
+  <section>
+   <p class="ask">“Row eight is missing. Follow our skill, fix only the pagination function and test different page sizes.”</p>
+   <div class="step-line"><code>skill_juzi-regression</code></div>
+   <div class="step-line"><code>read_files</code> paginate.mjs</div>
+   <div class="step-line"><code>run_command</code> node verify.mjs</div>
+   <pre><span class="fail">− rows.slice(start, start + size - 1)</span>
+<span class="pass">+ rows.slice(start, start + size)</span></pre>
+   <div class="step-line"><code>run_command</code> node verify.mjs</div>
+   <div class="result"><span>Rows × page sizes</span><b>36 / 168 → 168 / 168</b></div>
+  </section>
+ </div>
+</div>
+<article class="story">
+ <div class="overline">01　/　FEATURES</div>
+ <h2>Take the workflow into your next chat</h2>
+ <div class="actions-list"><section><h3><b>01</b>Work on local files from a web chat</h3><p>Ask the assistant to trace a failing function, read relevant files and editor diagnostics, then patch the implementation. Inspect the diff and test output in VS Code.</p></section>
+<section><h3><b>02</b>Reuse a team workflow</h3><p>Write your review procedure in SKILL.md. Juzi exposes it as an MCP tool the assistant can read before working. Optional JSON command tools can run project-specific checks.</p></section>
+<section><h3><b>03</b>Carry decisions across sessions</h3><p>With a separate Hindsight service, ask the assistant to save a finding with memory_retain, then look it up in a new chat with memory_recall. Memory is off by default and requires explicit tool calls.</p></section>
+<section><h3><b>04</b>Automate selected Arena steps</h3><p>A separate Chrome extension can start an Arena chat, select Agent mode and send a preset prompt. Juzi also offers a ShardBrowser integration. Both are optional for workspace access.</p></section></div>
+</article>
+<section class="story try" id="try">
+ <div class="overline">02　/　SKILL.MD</div>
+ <h2>Check a fix with a reusable skill</h2>
+ <p>A test that always uses four rows per page can miss a hardcoded limit. Try a different input. The figures above come from a local MCP development build. The chat prompt is illustrative.</p>
+ <div class="files"><a class="cta" download href="juzi-regression.zip">Get the skill and example</a><a href="https://github.com/shenbushou/juzi_bridge/blob/main/skills/juzi-regression/SKILL.md">Inspect SKILL.md</a><a href="./?lang=en">Run a browser example →</a></div>
+ <ol>
+ <li>Extract the ZIP and open example in VS Code. You can run node test.mjs and node verify.mjs with Node.js alone. Initial failures are intentional.</li>
+ <li>In Juzi, import the extracted juzi-regression folder in the skills panel. Connect a trusted MCP client and send the task below.</li>
+ </ol>
+ <blockquote><span id="task">Load skill_juzi-regression. Run node test.mjs and node verify.mjs. Change only paginate.mjs, keep the tests intact, rerun both commands and show the diff and one counterexample the original tests missed.</span><button data-copy disabled>Copy task</button></blockquote>
+ <p class="helper">If Hindsight is configured, ask the assistant to remember the counterexample. Start a new chat and ask which input exposed the fixed page size. Check the memory tool calls.</p>
+</section>
+<section class="story">
+ <div class="overline">03　/　SETUP</div>
+ <h2>Connect your own project</h2>
+ <p>Install the VSIX, sign in and activate a pass. Start Bridge in a trusted workspace. Add your private URL to a client that supports MCP Streamable HTTP. A plain text chat needs a compatible tool connection.</p>
+ <div class="files"><a class="cta" href="https://github.com/shenbushou/juzi_bridge/releases/tag/v1.4.1">Download VSIX 1.4.1</a><a href="https://github.com/shenbushou/juzi_bridge/blob/main/README.en.md">Installation guide ↗</a><a href="https://github.com/shenbushou/juzi_bridge/tree/main/dist">Chrome companion and builds ↗</a></div>
+</section>
+<details><summary>Who can access files and commands?</summary><p>The private URL contains a key. Only give it to trusted clients. File tools operate in your workspace. Commands run with your system permissions and results can reach the connected AI. Keep secrets out of memory.</p></details>
+<details><summary>What does a pass include?</summary><p>A pass provides 30 days of Bridge access with manual renewal. AI models, email orders and third-party memory services are separate. Check the current price in the extension.</p></details>
+</main>
+<footer><span>Juzi MCP Bridge</span><a href="https://github.com/shenbushou/juzi_bridge/issues">Report an issue ↗</a></footer>
+</body>
+</html>

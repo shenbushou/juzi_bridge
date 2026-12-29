@@ -4,6 +4,10 @@
 
 ## Getting started
 
+- [Product overview](https://shenbushou.github.io/juzi_bridge/features-en.html) covers editing local files from a web AI client over MCP, project skills, optional Hindsight memory and the separate Arena Chrome extension.
+- [桔子桥接功能介绍](https://shenbushou.github.io/juzi_bridge/features.html) 包含本地文件读写、技能、记忆和 Arena 网页自动化。
+- [Regression skill](https://github.com/shenbushou/juzi_bridge/blob/main/skills/juzi-regression/SKILL.md) includes a [sample workspace](https://shenbushou.github.io/juzi_bridge/juzi-regression.zip) for inspecting a proposed fix.
+
 - [Project and pricing](https://github.com/shenbushou/juzi_bridge): Chinese documentation and access options.
 - [English setup guide](https://github.com/shenbushou/juzi_bridge/blob/main/README.en.md): Installation, connection options and privacy.
 - [Published builds](https://github.com/shenbushou/juzi_bridge/tree/main/dist): VSIX downloads, checksums and version manifest.
