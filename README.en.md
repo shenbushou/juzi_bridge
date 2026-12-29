@@ -1,14 +1,16 @@
 # Juzi MCP Bridge for VS Code
 
-[简体中文](README.md) · [Download the VSIX](dist/) · [Report an issue](https://github.com/shenbushou/juzi_bridge/issues)
+[简体中文](README.md) · [Interactive demo](https://shenbushou.github.io/juzi_bridge/?lang=en) · [Download the VSIX](dist/) · [Report an issue](https://github.com/shenbushou/juzi_bridge/issues)
 
 **Give a compatible AI client access to the project you have open in VS Code.** Juzi runs a Streamable HTTP MCP server in the editor. Your assistant can find references, inspect diagnostics, apply a patch and run the same tests you use locally.
 
 Juzi is a **paid VS Code extension** with a Chinese interface. The repository distributes packaged builds and documentation. The interactive example and its two JavaScript files are free to use without a Juzi account.
 
-## Try a small debugging task
+## [Try the interactive exercise →](https://shenbushou.github.io/juzi_bridge/?lang=en)
 
 A list has ten rows and shows four per page. Page two stops at row seven. How do you check that a fix restores row eight without breaking the last page?
+
+[![Two failing pagination tests in the browser exercise. Click to try the fix.](docs/preview-en.png)](https://shenbushou.github.io/juzi_bridge/?lang=en)
 
 [Download the two example files](docs/example/) into one folder. With Node.js installed, run `node test.mjs`. Two tests should fail. You can fix the example by hand or ask your connected assistant to do it.
 
